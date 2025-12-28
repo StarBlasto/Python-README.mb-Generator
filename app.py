@@ -26,14 +26,19 @@ for root, dirs, files in os.walk(path):
 
 # Creates the readme
 prompt = f"""
-Carefully look through the following python code and generate a professional and well organized README.md.
+Act as a Senior Developer Advocate. Analyze the following Python codebase and generate a high-quality GitHub README.md.
 
-1. Project Title (Guess if not specified)
-2. Description of what the project does
-3. How to run the project
-4. A list of dependencies based on the imports
+The README must include the following sections in this order:
 
-Code:
+1.  **Title & Badges**: Create a catchy title. Below it, add 2-3 Markdown badges (Shields.io style) for "Python 3.x", "Gemini API", and "MIT License".
+2.  **Project Overview**: A compelling 2-3 sentence pitch. What problem does this solve? (Focus on automating documentation).
+3.  **Key Features**: A bulleted list of the technical highlights (e.g., "Recursive Directory Scanning", "Context-Aware AI Generation", "Token Optimization").
+4.  **Installation & Usage**: Clear, step-by-step instructions (clone, pip install, setup .env, run).
+5.  **Technical Architecture**: Briefly explain how the script works (e.g., "The `Walker` module traverses the tree...", "The `Generator` sends context to Gemini...").
+6.  **Future Roadmap**: List 2-3 planned features (e.g., "Add support for Java/C++", "GUI for selecting output path", "CI/CD Integration").
+7.  **Contributing**: A standard line about how to contribute.
+
+Code to Analyze:
 {codeCollection}
 """
 
@@ -41,9 +46,9 @@ Code:
 try:
     response = model.generate_content(prompt)
     outputPath = os.path.join(path, "README.mb")
-    with open(outputPath, "w") as f:
+    with open(outputPath, "w", encoding="utf-8") as f:
         f.write(response.text)
-    print("Success!")
+    print(f"Success! {outputPath}")
 
 except Exception as e:
-    print("Error!")
+    print(f"Error! {e}")
